@@ -1,7 +1,7 @@
 {
   "upload_type": "publication",
   "publication_type": "technicalnote",
-  "title": "Finding the cryptography inside an OPC UA deployment",
+  "title": "Before the FAR post-quantum rule: what OT vendors should be ready to answer",
   "creators": [
     {
       "name": "Ikwuogu, Friday Ogochukwu",
@@ -9,27 +9,27 @@
       "orcid": "0009-0009-2222-1318"
     }
   ],
-  "description": "<p>OPC UA is the OT protocol most likely to be doing real public-key cryptography in a pipeline control center, and every security policy it currently defines relies on quantum-vulnerable RSA or elliptic-curve cryptography. No post-quantum OPC UA security policy exists yet, so the practical goal is to know exactly where each policy is in use.</p><p>This note explains how OPC UA secure channels use public-key cryptography and shows four places to find it: endpoint configuration, certificate stores and trust lists, the OpenSecureChannel handshake (whose security policy and certificate are readable even on encrypted channels), and the embedded cryptographic library. It defines inventory fields for OPC UA applications and lists six actions, including removing deprecated SHA-1 policies, closing None endpoints, and moving certificate issuance to a Global Discovery Server or internal CA.</p><p>Issue 03 (November 2026 slot) of Quantum-Safe Pipeline Notes, a monthly technical blog on post-quantum cryptography and OT security for U.S. pipelines. Uses public sources only; views are the author's own and do not represent any employer or client.</p>",
-  "publication_date": "2026-11-03",
+  "description": "<p>EO 14412 directs the FAR Council to propose, by about December 19, 2026, a rule requiring covered contractors to comply with post-quantum FIPS by December 31, 2030. Written before that proposal, this note does not predict the rule's text. It explains why a federal contracting rule will reach pipeline control rooms through the OT vendors that also sell to federal customers.</p><p>It sets out six questions vendors should be ready to answer: where their products use public-key cryptography, which uses can change by update, which FIPS 140-3 modules they rely on, whether they support hybrid key exchange, how firmware is signed, and what happens to products already in the field. It closes with actions operators can take now and the open questions to watch in the proposal, including the undefined term \"covered contractor.\"</p><p>Issue 04 (December 2026 slot) of Quantum-Safe Pipeline Notes, a monthly technical blog on post-quantum cryptography and OT security for U.S. pipelines. Uses public sources only; views are the author's own and do not represent any employer or client.</p>",
+  "publication_date": "2026-12-03",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
     "post-quantum cryptography",
-    "OPC UA",
+    "Executive Order 14412",
+    "Federal Acquisition Regulation",
+    "supply chain",
     "operational technology",
-    "SCADA",
     "pipeline security",
-    "certificate inventory",
-    "security policy",
-    "X.509",
-    "PKI",
+    "FIPS 140-3",
+    "OT vendors",
+    "procurement",
     "critical infrastructure"
   ],
-  "version": "issue-03",
+  "version": "issue-04",
   "language": "eng",
   "related_identifiers": [
     {
-      "identifier": "https://foikwuogu.github.io/quantum-safe-pipeline-notes/#issue-3",
+      "identifier": "https://foikwuogu.github.io/quantum-safe-pipeline-notes/#issue-4",
       "relation": "isIdenticalTo",
       "resource_type": "publication-technicalnote",
       "scheme": "url"
@@ -41,23 +41,18 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/tools/cert_inventory.py",
-      "relation": "isSupplementedBy",
-      "resource_type": "software",
-      "scheme": "url"
-    },
-    {
-      "identifier": "10.5281/zenodo.23130292",
+      "identifier": "10.5281/zenodo.23915804",
       "relation": "continues",
       "resource_type": "publication-technicalnote",
       "scheme": "doi"
     }
   ],
   "references": [
-    "OPC Foundation, OPC 10000-2: OPC Unified Architecture Part 2, Security Model, and OPC 10000-7: Part 7, Profiles (security policy definitions), version 1.05.",
-    "PHP-OPCUA documentation, Security policies. https://www.php-opcua.com/documentation/opcua-cli/v4.4.x/connecting/security-policies (policy list and deprecation status).",
-    "The White House, Securing the Nation Against Advanced Cryptographic Attacks (EO 14412). https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/, June 22, 2026.",
+    "The White House, Securing the Nation Against Advanced Cryptographic Attacks (EO 14412). https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/, June 22, 2026, Section 6.",
+    "Skadden, New Executive Orders and Government Strategy Advance US Quantum Innovation and Mandate Post-Quantum Cryptography Transition. https://www.skadden.com/insights/publications/2026/06/new-executive-orders-and-government-strategy, June 2026.",
+    "Qtonic Quantum, Washington Just Ordered a Quantum Rule for \"Covered Contractors.\" Nobody Can Say Yet If That's You.. https://qtonicquantum.substack.com/p/washington-just-ordered-a-quantum, July 9, 2026.",
+    "NIST, FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), August 2024; FIPS 140-3, Security Requirements for Cryptographic Modules.",
     "Ikwuogu, F. O., \"What EO 14412 means for a pipeline operator's certificate inventory,\" Quantum-Safe Pipeline Notes, issue 01, 2026. https://doi.org/10.5281/zenodo.23130001"
   ],
-  "notes": "Issue 03 of Quantum-Safe Pipeline Notes. Text licensed CC BY 4.0. (c) 2026 Friday Ogochukwu Ikwuogu."
+  "notes": "Issue 04 of Quantum-Safe Pipeline Notes. Text licensed CC BY 4.0. (c) 2026 Friday Ogochukwu Ikwuogu."
 }
