@@ -2,6 +2,23 @@
 
 Quantum-Safe Pipeline Notes: one issue per month on post-quantum cryptography and OT security for U.S. pipelines. Each issue is released on its date and archived on Zenodo with its own DOI.
 
+## Issue 04: Before the FAR post-quantum rule: what OT vendors should be ready to answer
+
+**Series slot:** December 2026  
+**Published:** 2026-12-03  
+**Read it:** https://foikwuogu.github.io/quantum-safe-pipeline-notes/#issue-4  
+**Archived:** Zenodo DOI pending (added automatically once minted)  
+**PDF:** [`pdf/2026-12-far-pqc-rule-ot-vendors.pdf`](https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/pdf/2026-12-far-pqc-rule-ot-vendors.pdf)  
+**Source:** [`posts/2026-12-far-pqc-rule-ot-vendors.md`](https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/posts/2026-12-far-pqc-rule-ot-vendors.md)
+
+EO 14412 directs the FAR Council to propose, by about December 19, 2026, a rule requiring covered contractors to comply with post-quantum FIPS by December 31, 2030. Written before that proposal, this note does not predict the rule's text. It explains why a federal contracting rule will reach pipeline control rooms through the OT vendors that also sell to federal customers.
+
+It sets out six questions vendors should be ready to answer: where their products use public-key cryptography, which uses can change by update, which FIPS 140-3 modules they rely on, whether they support hybrid key exchange, how firmware is signed, and what happens to products already in the field. It closes with actions operators can take now and the open questions to watch in the proposal, including the undefined term "covered contractor."
+
+**Cite as:** Friday Ogochukwu Ikwuogu, "Before the FAR post-quantum rule: what OT vendors should be ready to answer," Quantum-Safe Pipeline Notes, issue 4, 2026.
+
+License: text CC BY 4.0; code MIT.
+
 ## Issue 03: Finding the cryptography inside an OPC UA deployment
 
 **Series slot:** November 2026  
