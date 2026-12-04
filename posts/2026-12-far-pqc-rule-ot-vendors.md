@@ -6,6 +6,7 @@ published: "2026-12-03"
 author: Friday Ogochukwu Ikwuogu
 license: CC BY 4.0
 status: published
+doi: "10.5281/zenodo.24781039"
 summary: |
   EO 14412 directs the FAR Council to propose, by about December 19, 2026, a rule requiring covered contractors to comply with post-quantum FIPS by December 31, 2030. Written before that proposal, this note does not predict the rule's text. It explains why a federal contracting rule will reach pipeline control rooms through the OT vendors that also sell to federal customers.
 
