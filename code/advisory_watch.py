@@ -101,30 +101,33 @@ def rank(start, end):
     raw_dir = os.path.join(work, "raw")
     session = http.get_session()
 
+    # CISA's own release date is encoded in the advisory ID (ICSA-YY-DDD-NN). The CSAF
+    # initial_release_date can be the vendor's original date for republished advisories, so the
+    # window is applied to the ID date.
     paths = cisa_ics.list_advisory_paths(session, since_year=start.year)
-    paths = [p for p in paths if (d := path_date(p)) and start - dt.timedelta(days=3) <= d < end + dt.timedelta(days=3)]
+    paths = [p for p in paths if (d := path_date(p)) and start <= d < end]
 
     def get(p):
         r = session.get(CSAF_RAW + p, timeout=config.REQUEST_TIMEOUT_SECONDS)
-        return r.json() if r.status_code == 200 else None
+        return (p, r.json()) if r.status_code == 200 else (p, None)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
-        docs = [d for d in pool.map(get, paths) if d]
+        docs = [(p, d) for p, d in pool.map(get, paths) if d]
 
     kept, extra = [], {}
-    for doc in docs:
+    for path, doc in docs:
         adv = cisa_ics.parse_csaf_advisory(doc)
         if adv["advisory_type"] != "ICSA":
             continue
-        released = dt.date.fromisoformat(str(adv["published"])[:10])
-        if not (start <= released < end):
-            continue
+        released = path_date(path)
         secs = sectors_of(doc)
         if SECTOR not in secs:
             continue
         kept.append(adv)
         extra[adv["advisory_id"]] = {"sectors": secs, "csaf_cvss": csaf_max_cvss(doc), "released": released}
 
+    print(f"advisory watch: {len(paths)} CSAF files in window, {len(docs)} fetched, "
+          f"{len(kept)} list the {SECTOR} sector", file=sys.stderr)
     if not kept:
         return [], 0, icsprio.__version__, TODAY
 
@@ -199,8 +202,8 @@ def section(issue, start, end, ranked, n_energy, version, accessed):
         "",
         f"*Method: CISA ICS advisories (CSAF 2.0) first released in the window whose critical-infrastructure "
         f"sectors include {SECTOR}; scored with icsprio {version} default weights "
-        f"([doi:{ICSPRIO_DOI}](https://doi.org/{ICSPRIO_DOI})); data accessed {accessed}. "
-        f"The full ranked list is in [issue-{issue:02d}.csv]({csv_link}).*",
+        f"([doi:{ICSPRIO_DOI}](https://doi.org/{ICSPRIO_DOI})); data accessed {accessed}."
+        + (f" The full ranked list is in [issue-{issue:02d}.csv]({csv_link}).*" if issue else "*"),
         "",
     ]
     return "\n".join(lines)
