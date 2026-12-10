@@ -37,6 +37,11 @@ code/render_pdfs.py     renders pdf/<post>.pdf for each published post
 code/release_notes.py   writes RELEASE_NOTES.md; creates a GitHub Release (tag issue-NN) per new issue,
                         with that issue's metadata in .zenodo.json so Zenodo archives it
 code/find_dois.py       finds the DOI Zenodo minted for each release and writes it into the post
+code/advisory_watch.py  release day: adds the Advisory Watch (top 5 new Energy-sector CISA ICS advisories, ranked with icsprio)
+code/advisory_watch/    full ranked advisory list behind each issue's Advisory Watch (issue-NN.csv)
+code/metrics.py         first run of each month: appends Zenodo views and downloads per issue to metrics/zenodo-monthly.csv
+metrics/                monthly readership numbers
+site/subscribe.json     LinkedIn newsletter link shown in the site's subscribe box
 code/blogkit.py         shared helpers (post loading, Zenodo metadata)
 pdf/                PDF of every published post
 RELEASE_NOTES.md    release notes for every published issue
@@ -44,7 +49,7 @@ scheduled/          encrypted future posts + schedule.json (public titles and da
 .github/workflows/publish.yml  builds, releases due posts, deploys GitHub Pages
 tools/cert_inventory.py companion tool for issue 01 (X.509 quantum-readiness inventory to CSV)
 site/template.html  page design; site/build.py renders posts into site/index.html and docs/index.html
-docs/               the published website (GitHub Pages serves this folder)
+docs/               the published website (GitHub Pages serves this folder), including feed.xml (RSS)
 AUTHORS.json        the single source for author name, ORCID, email, affiliation
 ```
 
@@ -78,6 +83,23 @@ PDF attached. With Zenodo's GitHub integration switched on for this repository, 
 release (a zip of the repository, including `pdf/`) and mints a DOI. The next daily run finds that DOI on
 Zenodo and writes it into the post and the release notes. Issues 01 and 02 are marked `archive: manual`
 because their DOIs were created by hand, so they never get a release and are not archived twice.
+
+## Advisory Watch
+
+From issue 05 (January 2027), every issue ends with an Advisory Watch. On release day the workflow
+lists the CISA ICS advisories released since the previous issue (by CISA's release date in the advisory
+ID), keeps those whose critical-infrastructure sectors include Energy, scores every CVE in them with
+[icsprio](https://github.com/foikwuogu/icsprio) ([doi:10.5281/zenodo.22732040](https://doi.org/10.5281/zenodo.22732040)),
+and inserts the top five into the post before the site, PDF, and GitHub Release are built. The full ranked
+list is committed as `code/advisory_watch/issue-NN.csv`. If a data source is down, the issue is released
+without the section rather than delayed. To see the section for any window, run the "Advisory Watch preview"
+workflow from the Actions tab.
+
+## Subscribing and metrics
+
+The site links an RSS feed (`docs/feed.xml`, rebuilt with the site) and, once `site/subscribe.json` has the
+newsletter's URL, the LinkedIn newsletter. The first run of each month appends each archived issue's
+cumulative Zenodo views and downloads to `metrics/zenodo-monthly.csv`.
 
 ## Adding a month
 

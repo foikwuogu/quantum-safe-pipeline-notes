@@ -5,3 +5,5 @@ __pycache__/
 exported_certs/
 *.csv
 !docs/evidence_log.csv
+!metrics/*.csv
+!code/advisory_watch/*.csv
