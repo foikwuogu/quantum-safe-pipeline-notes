@@ -1,4 +1,5 @@
 <title>Quantum-Safe Pipeline Notes</title>
+<link rel="alternate" type="application/rss+xml" title="Quantum-Safe Pipeline Notes" href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -60,6 +61,9 @@ th{font:600 .72rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em
 td{padding:.55rem .6rem;border-top:1px solid var(--rule);vertical-align:top}
 mark.verify{background:var(--verify);color:var(--ink);font:500 .78em/1.4 var(--mono);padding:0 .2em;border-radius:2px}
 .license{font-size:.85rem;color:var(--muted);margin-top:2.5rem}
+.subscribe{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.1rem;margin:1.5rem 0 0;padding:.9rem 1rem;border-left:4px solid var(--marker);background:color-mix(in srgb,var(--rule) 30%,transparent)}
+.subscribe .lead{font:600 .78rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);flex-basis:100%}
+.subscribe a{font:600 1.05rem/1.3 var(--display);letter-spacing:.02em}
 @media print{body{background:#fff}.wrap{max-width:none;padding:0}}
 @media (max-width:480px){.wrap{padding-inline:16px}.entry-title{font-size:1.25rem}}
 </style>
@@ -69,7 +73,8 @@ mark.verify{background:var(--verify);color:var(--ink);font:500 .78em/1.4 var(--m
     <header class="site">
       <p class="kicker">A technical blog · one issue per month from September 2026</p>
       <h1 class="name">Quantum-Safe Pipeline Notes</h1>
-      <p class="tagline">Post-quantum cryptography and operational-technology security for U.S. oil and gas pipelines: what the new federal rules mean in the control room, and what operators can do about it now.</p>
+      <p class="tagline">Post-quantum cryptography and operational-technology security for U.S. oil and gas pipelines: what the new federal rules mean in the control room, and what operators can do about it now. From January 2027, every issue ends with an Advisory Watch: the top five new CISA ICS advisories for pipeline operators.</p>
+      {{SUBSCRIBE}}
     </header>
     <section class="issues" aria-labelledby="lbl">
       <h2 class="label" id="lbl">Issues along the line</h2>

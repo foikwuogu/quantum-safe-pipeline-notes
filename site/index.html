@@ -1,4 +1,5 @@
 <title>Quantum-Safe Pipeline Notes</title>
+<link rel="alternate" type="application/rss+xml" title="Quantum-Safe Pipeline Notes" href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -60,6 +61,9 @@ th{font:600 .72rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em
 td{padding:.55rem .6rem;border-top:1px solid var(--rule);vertical-align:top}
 mark.verify{background:var(--verify);color:var(--ink);font:500 .78em/1.4 var(--mono);padding:0 .2em;border-radius:2px}
 .license{font-size:.85rem;color:var(--muted);margin-top:2.5rem}
+.subscribe{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.1rem;margin:1.5rem 0 0;padding:.9rem 1rem;border-left:4px solid var(--marker);background:color-mix(in srgb,var(--rule) 30%,transparent)}
+.subscribe .lead{font:600 .78rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);flex-basis:100%}
+.subscribe a{font:600 1.05rem/1.3 var(--display);letter-spacing:.02em}
 @media print{body{background:#fff}.wrap{max-width:none;padding:0}}
 @media (max-width:480px){.wrap{padding-inline:16px}.entry-title{font-size:1.25rem}}
 </style>
@@ -69,7 +73,8 @@ mark.verify{background:var(--verify);color:var(--ink);font:500 .78em/1.4 var(--m
     <header class="site">
       <p class="kicker">A technical blog · one issue per month from September 2026</p>
       <h1 class="name">Quantum-Safe Pipeline Notes</h1>
-      <p class="tagline">Post-quantum cryptography and operational-technology security for U.S. oil and gas pipelines: what the new federal rules mean in the control room, and what operators can do about it now.</p>
+      <p class="tagline">Post-quantum cryptography and operational-technology security for U.S. oil and gas pipelines: what the new federal rules mean in the control room, and what operators can do about it now. From January 2027, every issue ends with an Advisory Watch: the top five new CISA ICS advisories for pipeline operators.</p>
+      <div class="subscribe"><span class="lead">Get each issue on the 3rd of the month</span><a href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml">RSS feed</a></div>
     </header>
     <section class="issues" aria-labelledby="lbl">
       <h2 class="label" id="lbl">Issues along the line</h2>
@@ -84,12 +89,16 @@ mark.verify{background:var(--verify);color:var(--ink);font:500 .78em/1.4 var(--m
   <span class="entry-body"><span class="slot">October 2026</span>
   <span class="entry-title">Harvest-now-decrypt-later for SCADA telemetry</span>
   <span class="entry-meta">6 min read · DOI 10.5281/zenodo.23130292</span></span></a>
-<div class="entry planned"><span class="mp">MP 03</span>
-  <span class="entry-body"><span class="slot">November 2026 · coming November 3</span>
-  <span class="entry-title">Finding the cryptography inside an OPC UA deployment</span></span></div>
-<div class="entry planned"><span class="mp">MP 04</span>
-  <span class="entry-body"><span class="slot">December 2026 · coming December 3</span>
-  <span class="entry-title">Before the FAR post-quantum rule: what OT vendors should be ready to answer</span></span></div>
+<a class="entry" href="#issue-3" data-go="issue-3">
+  <span class="mp">MP 03</span>
+  <span class="entry-body"><span class="slot">November 2026</span>
+  <span class="entry-title">Finding the cryptography inside an OPC UA deployment</span>
+  <span class="entry-meta">6 min read · DOI 10.5281/zenodo.23915804</span></span></a>
+<a class="entry" href="#issue-4" data-go="issue-4">
+  <span class="mp">MP 04</span>
+  <span class="entry-body"><span class="slot">December 2026</span>
+  <span class="entry-title">Before the FAR post-quantum rule: what OT vendors should be ready to answer</span>
+  <span class="entry-meta">5 min read · DOI 10.5281/zenodo.24781039</span></span></a>
 <div class="entry planned"><span class="mp">MP 05</span>
   <span class="entry-body"><span class="slot">January 2027 · coming January 3, 2027</span>
   <span class="entry-title">Hybrid key exchange over narrowband SCADA radio: modeling the cost</span></span></div>
@@ -99,6 +108,33 @@ mark.verify{background:var(--verify);color:var(--ink);font:500 .78em/1.4 var(--m
 <div class="entry planned"><span class="mp">MP 07</span>
   <span class="entry-body"><span class="slot">March 2027 · coming March 3, 2027</span>
   <span class="entry-title">What a cryptographic bill of materials should tell a pipeline operator</span></span></div>
+<div class="entry planned"><span class="mp">MP 08</span>
+  <span class="entry-body"><span class="slot">April 2027 · coming April 3, 2027</span>
+  <span class="entry-title">Crypto-agility for equipment that lasts twenty years</span></span></div>
+<div class="entry planned"><span class="mp">MP 09</span>
+  <span class="entry-body"><span class="slot">May 2027 · coming May 3, 2027</span>
+  <span class="entry-title">Post-quantum VPNs for pipeline remote access</span></span></div>
+<div class="entry planned"><span class="mp">MP 10</span>
+  <span class="entry-body"><span class="slot">June 2027 · coming June 3, 2027</span>
+  <span class="entry-title">Working backward from 2030: a post-quantum migration plan for a pipeline operator</span></span></div>
+<div class="entry planned"><span class="mp">MP 11</span>
+  <span class="entry-body"><span class="slot">July 2027 · coming July 3, 2027</span>
+  <span class="entry-title">Folding cryptography into the asset inventory behind your TSA implementation plan</span></span></div>
+<div class="entry planned"><span class="mp">MP 12</span>
+  <span class="entry-body"><span class="slot">August 2027 · coming August 3, 2027</span>
+  <span class="entry-title">Post-quantum SSH for engineering workstations and jump hosts</span></span></div>
+<div class="entry planned"><span class="mp">MP 13</span>
+  <span class="entry-body"><span class="slot">September 2027 · coming September 3, 2027</span>
+  <span class="entry-title">Building a safe OT lab bench for post-quantum testing</span></span></div>
+<div class="entry planned"><span class="mp">MP 14</span>
+  <span class="entry-body"><span class="slot">October 2027 · coming October 3, 2027</span>
+  <span class="entry-title">Automating certificate renewal in OT before the algorithm change</span></span></div>
+<div class="entry planned"><span class="mp">MP 15</span>
+  <span class="entry-body"><span class="slot">November 2027 · coming November 3, 2027</span>
+  <span class="entry-title">What a post-quantum update to IEC 62351 and DNP3 security would need</span></span></div>
+<div class="entry planned"><span class="mp">MP 16</span>
+  <span class="entry-body"><span class="slot">December 2027 · coming December 3, 2027</span>
+  <span class="entry-title">A 2028 post-quantum checklist for pipeline OT teams</span></span></div>
       </div>
     </section>
     <footer class="about">
@@ -212,6 +248,7 @@ mark.verify{background:var(--verify);color:var(--ink);font:500 .78em/1.4 var(--m
 </ul></div>
   <p class="license">DOI: <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.23130001">https://doi.org/10.5281/zenodo.23130001</a> (archived on Zenodo)</p>
   <p class="license">Text licensed <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite as: Friday Ogochukwu Ikwuogu, “What EO 14412 means for a pipeline operator&#x27;s certificate inventory,” Quantum-Safe Pipeline Notes, issue 1, https://doi.org/10.5281/zenodo.23130001.</p>
+  <div class="subscribe"><span class="lead">Get each issue on the 3rd of the month</span><a href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml">RSS feed</a></div>
 </article>
 <article class="post" id="issue-2" hidden>
   <a class="back" href="#index" data-go="index">← All issues</a>
@@ -308,6 +345,212 @@ mark.verify{background:var(--verify);color:var(--ink);font:500 .78em/1.4 var(--m
 </ul></div>
   <p class="license">DOI: <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.23130292">https://doi.org/10.5281/zenodo.23130292</a> (archived on Zenodo)</p>
   <p class="license">Text licensed <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite as: Friday Ogochukwu Ikwuogu, “Harvest-now-decrypt-later for SCADA telemetry,” Quantum-Safe Pipeline Notes, issue 2, https://doi.org/10.5281/zenodo.23130292.</p>
+  <div class="subscribe"><span class="lead">Get each issue on the 3rd of the month</span><a href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml">RSS feed</a></div>
+</article>
+<article class="post" id="issue-3" hidden>
+  <a class="back" href="#index" data-go="index">← All issues</a>
+  <p class="tag">Issue 03 · November 2026 slot</p>
+  <h1>Finding the cryptography inside an OPC UA deployment</h1>
+  <p class="byline">Friday Ogochukwu Ikwuogu · <span class="mono">ORCID 0009-0009-2222-1318</span> · Published 2026-11-03 · 6 min read</p>
+  <div class="prose"><p>The first issue of this series argued that a pipeline operator's post-quantum work starts with an inventory, and that certificates are the easiest place to begin. OPC UA is where that advice gets tested, because OPC UA is the OT protocol most likely to be doing real public-key cryptography in your environment already.</p>
+<p>Many pipeline control centers use OPC UA between historians, HMIs, analytics platforms, and gateways that front older field protocols. Unlike Modbus or classic DNP3, OPC UA was designed with security built in: every application has its own certificate, every secure channel negotiates keys, and every connection names the cryptographic suite it uses. That makes it unusually inventory-friendly, if you know where to look.</p>
+<h2>How OPC UA uses public-key cryptography</h2>
+<p>An OPC UA client and server set up a <em>secure channel</em> before they exchange data. Three things in that exchange matter for quantum readiness.</p>
+<ol>
+<li><strong>The security policy.</strong> Each endpoint advertises one or more security policies, identified by a URI. The policy fixes the algorithms for the whole channel: how keys are exchanged, how messages are signed, and which symmetric cipher protects the data.</li>
+<li><strong>The security mode.</strong> <code>None</code>, <code>Sign</code>, or <code>SignAndEncrypt</code>. A policy only protects the channel if the mode uses it.</li>
+<li><strong>The application instance certificates.</strong> Each client and server presents an X.509 certificate. The OpenSecureChannel handshake uses the public keys in those certificates to establish the channel's symmetric keys and to authenticate each side.</li>
+</ol>
+<p>The established policies are RSA-based:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Security policy</th>
+<th>Public-key operations</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic128Rsa15</td>
+<td>RSA with PKCS#1 v1.5 padding, SHA-1</td>
+<td>Deprecated</td>
+</tr>
+<tr>
+<td>Basic256</td>
+<td>RSA-OAEP, SHA-1</td>
+<td>Deprecated</td>
+</tr>
+<tr>
+<td>Basic256Sha256</td>
+<td>RSA-OAEP, RSA signatures with SHA-256</td>
+<td>Current, most widely supported</td>
+</tr>
+<tr>
+<td>Aes128_Sha256_RsaOaep</td>
+<td>RSA-OAEP, SHA-256</td>
+<td>Current</td>
+</tr>
+<tr>
+<td>Aes256_Sha256_RsaPss</td>
+<td>RSA-OAEP, RSA-PSS signatures, SHA-256</td>
+<td>Current</td>
+</tr>
+</tbody>
+</table></div>
+<p>OPC UA 1.05 added elliptic-curve policies (ECC_nistP256, ECC_nistP384, and Brainpool curve variants), which give smaller keys and faster handshakes. Support in shipping products is still uneven.</p>
+<p>Every one of these policies relies on RSA or elliptic-curve cryptography for key establishment and authentication. All of it is quantum-vulnerable. OPC UA has no standardized post-quantum security policy yet, so the practical goal today is not to migrate OPC UA. It is to know exactly where each policy is in use, so that you can move quickly when one exists and remove the deprecated ones now.</p>
+<h2>Four places to look</h2>
+<h3>1. Endpoint configuration</h3>
+<p>Every OPC UA server publishes its endpoints, and each endpoint pairs a security mode with a security policy. Any OPC UA client that can browse endpoints will list them without opening a session. Record, for each server:</p>
+<ul>
+<li>every endpoint URL;</li>
+<li>the security modes offered, flagging any <code>None</code> endpoint on a production server;</li>
+<li>the security policies offered, flagging Basic128Rsa15 and Basic256;</li>
+<li>whether the server accepts anonymous users.</li>
+</ul>
+<p>The server offering a strong policy is not the same as clients using it. A server that also offers <code>None</code> or a deprecated policy is only as strong as the weakest client that connects.</p>
+<h3>2. Certificate stores and trust lists</h3>
+<p>Most OPC UA stacks keep their certificates in a folder-based PKI store with a standard layout: the application's own certificate and private key, a <em>trusted</em> folder, an <em>issuers</em> folder, and a <em>rejected</em> folder. Exact paths differ by vendor, but the folder names are recognizable.</p>
+<p>Copy the certificate files (never the private keys) from each store and run them through the inventory tool from issue 01, <code>cert_inventory.py</code>. The <code>rejected</code> folder deserves a separate look. It records clients that tried to connect and were refused, which is often the fastest way to find OPC UA clients nobody documented.</p>
+<p>Look for these in particular:</p>
+<ul>
+<li><strong>Long validity.</strong> Many products generate a self-signed application certificate at install time with a validity of ten years or more. Those certificates are the long-lived trust anchors that issue 01 put at the top of the list.</li>
+<li><strong>Self-signed certificates trusted individually.</strong> Each one is a separate trust decision that must be revisited when algorithms change. A Global Discovery Server (GDS) or an internal CA that issues OPC UA certificates turns hundreds of individual decisions into one.</li>
+<li><strong>SHA-1 signatures and 1024-bit RSA keys.</strong> These are already weak classically and are an easy first fix.</li>
+</ul>
+<h3>3. The traffic itself</h3>
+<p>OPC UA has a property that helps an inventory: the start of every secure channel is readable even when the channel is encrypted. The OpenSecureChannel request carries the security policy URI and the sender's certificate in its asymmetric security header, before any symmetric encryption begins.</p>
+<p>So a passive capture of control-center traffic, taken from a SPAN port or tap under your normal change control, shows which policy each client and server actually negotiated and which certificate each one presented. Wireshark's OPC UA dissector decodes these headers. This gives you what configuration files cannot: the policies really in use, not just the ones on offer.</p>
+<p>Channels are long-lived, and a capture only sees channels that open or renew during the capture window. Run the capture long enough to cover channel renewals, which are set by each application's token lifetime.</p>
+<h3>4. The software stack</h3>
+<p>Each OPC UA product embeds a protocol stack and a cryptographic library, often an OpenSSL build, the .NET cryptography APIs, or mbedTLS on embedded devices. Post-quantum support for OPC UA will arrive through those libraries first. Ask each vendor which stack and which cryptographic library their product uses, and which version. That answer tells you more about the product's upgrade path than any roadmap slide.</p>
+<h2>What to record</h2>
+<p>Add these fields to the inventory from issue 01, one row per OPC UA application:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application URI and role (server, client, or both)</td>
+<td>Identifies the application independently of host name</td>
+</tr>
+<tr>
+<td>Endpoints, with security modes and policies offered</td>
+<td>What the application allows</td>
+</tr>
+<tr>
+<td>Policy observed in traffic</td>
+<td>What it actually uses</td>
+</tr>
+<tr>
+<td>Certificate key type, size, signature algorithm, expiry</td>
+<td>From <code>cert_inventory.py</code></td>
+</tr>
+<tr>
+<td>Certificate issuer: self-signed, GDS, or internal CA</td>
+<td>Determines how certificates get replaced</td>
+</tr>
+<tr>
+<td>Stack and cryptographic library, with versions</td>
+<td>Determines how algorithms get replaced</td>
+</tr>
+<tr>
+<td>Can the policy be changed by configuration?</td>
+<td>Separates a settings change from a firmware or product change</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What to do now</h2>
+<ol>
+<li><strong>Remove deprecated policies.</strong> Basic128Rsa15 and Basic256 use SHA-1 and should not appear on any production endpoint.</li>
+<li><strong>Close <code>None</code> endpoints</strong> on production servers, or document exactly why each one remains.</li>
+<li><strong>Standardize on one current policy</strong> across the control center where products allow it. Fewer policies in use means fewer places to change later.</li>
+<li><strong>Move certificate issuance to a GDS or an internal CA</strong>, so that a future algorithm change is a re-issuance rather than hundreds of manual trust decisions.</li>
+<li><strong>Shorten the longest-lived application certificates</strong> when you next touch each system.</li>
+<li><strong>Ask every OPC UA vendor in writing</strong> which stack and cryptographic library they ship, whether they support the OPC UA 1.05 ECC policies, and what their plan is for post-quantum security policies.</li>
+</ol>
+<p>None of this waits for a post-quantum OPC UA standard. The work that makes a future migration fast is the same work that makes the current deployment cleaner: fewer policies, fewer exceptions, and a certificate authority instead of a collection of self-signed trust decisions.</p>
+<hr />
+<p><em>Views are my own and do not represent any employer or client. This post uses only public sources and contains no non-public operator information.</em></p>
+<p><strong>Sources</strong></p>
+<ul>
+<li>OPC Foundation, <em>OPC 10000-2: OPC Unified Architecture Part 2, Security Model</em>, and <em>OPC 10000-7: Part 7, Profiles</em> (security policy definitions), version 1.05.</li>
+<li>PHP-OPCUA documentation, <a target="_blank" rel="noopener" href="https://www.php-opcua.com/documentation/opcua-cli/v4.4.x/connecting/security-policies">Security policies</a> (policy list and deprecation status).</li>
+<li>The White House, <a target="_blank" rel="noopener" href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">Securing the Nation Against Advanced Cryptographic Attacks (EO 14412)</a>, June 22, 2026.</li>
+<li>Ikwuogu, F. O., "What EO 14412 means for a pipeline operator's certificate inventory," <em>Quantum-Safe Pipeline Notes</em>, issue 01, 2026. <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.23130001">https://doi.org/10.5281/zenodo.23130001</a></li>
+</ul></div>
+  <p class="license">DOI: <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.23915804">https://doi.org/10.5281/zenodo.23915804</a> (archived on Zenodo)</p>
+  <p class="license">Text licensed <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite as: Friday Ogochukwu Ikwuogu, “Finding the cryptography inside an OPC UA deployment,” Quantum-Safe Pipeline Notes, issue 3, https://doi.org/10.5281/zenodo.23915804.</p>
+  <div class="subscribe"><span class="lead">Get each issue on the 3rd of the month</span><a href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml">RSS feed</a></div>
+</article>
+<article class="post" id="issue-4" hidden>
+  <a class="back" href="#index" data-go="index">← All issues</a>
+  <p class="tag">Issue 04 · December 2026 slot</p>
+  <h1>Before the FAR post-quantum rule: what OT vendors should be ready to answer</h1>
+  <p class="byline">Friday Ogochukwu Ikwuogu · <span class="mono">ORCID 0009-0009-2222-1318</span> · Published 2026-12-03 · 5 min read</p>
+  <div class="prose"><p>Executive Order 14412 gives the Federal Acquisition Regulatory Council 180 days from June 22, 2026 to propose a rule. That puts the deadline around December 19, 2026, a little over two weeks after this post. The rule would require "covered contractors" to comply by December 31, 2030 with the FIPS standards that incorporate post-quantum algorithms.</p>
+<p>This post is written before that proposal appears. It does not predict the rule's text. It asks a narrower question: whatever the final wording, what will the vendors that supply pipeline operators need to be able to answer, and what should operators start asking them now?</p>
+<h2>What the order actually says</h2>
+<p>Section 6 of the order does three things relevant to suppliers:</p>
+<ul>
+<li>It directs the FAR Council to propose a rule requiring covered contractors to comply with applicable post-quantum FIPS by <strong>December 31, 2030</strong>.</li>
+<li>It directs NIST to speed up the Cryptographic Module Validation Program, the process that certifies cryptographic modules as FIPS 140-3 compliant.</li>
+<li>It directs the FAR Council, within 270 days, to propose rules on vulnerability disclosure programs that include cryptographic vulnerabilities.</li>
+</ul>
+<p>The order does not define "covered contractor." That definition, and how far it reaches into subcontractors and commercial off-the-shelf products, will be settled in the rulemaking. It is the single most important open question for OT vendors.</p>
+<p>Note one more detail. Agencies get two dates: 2030 for key establishment and 2031 for digital signatures. Section 6 names only 2030 for contractors. Whether the final rule keeps a single date or splits it the same way is another thing to watch.</p>
+<h2>Why a federal contracting rule reaches pipeline control rooms</h2>
+<p>Most pipeline operators are not federal contractors. Their vendors often are. The companies that make SCADA platforms, historians, firewalls, VPN gateways, remote-access tools, and industrial networking equipment also sell to federal agencies, the Department of Defense, national laboratories, and federally owned utilities.</p>
+<p>A vendor that must deliver post-quantum products to federal customers by 2030 is unlikely to maintain a separate classical-only product line for everyone else for long. The likely effect for operators is indirect: post-quantum options will appear in the products they already buy, on a federal timeline, and support for older firmware may end sooner than their asset plans assume.</p>
+<p>That cuts both ways. It is good news for operators who need suppliers to move. It is a planning risk for operators whose field equipment stays in service for decades and cannot accept the new algorithms.</p>
+<h2>Six questions vendors should be ready to answer</h2>
+<p>These are the questions I would expect a federal buyer to ask once a rule exists. They are also the questions a pipeline operator can ask today, without waiting for anyone.</p>
+<p><strong>1. Where does your product use public-key cryptography?</strong>
+Every protocol, every certificate, every signed update. This is the cryptographic bill of materials that EO 14412 asks CISA and NIST to define, which is the subject of the March 2027 issue of this series.</p>
+<p><strong>2. Which of those uses can change algorithm by software or firmware update?</strong>
+This splits a product's exposure into a configuration problem and a hardware problem. Hardware security modules, secure elements, and boot ROMs are the usual hard cases.</p>
+<p><strong>3. Which cryptographic modules does the product rely on, and what is their FIPS 140-3 validation status?</strong>
+A post-quantum algorithm in an unvalidated module may not meet a requirement written around "applicable FIPS." Vendors should know which module validation they depend on and when it will cover ML-KEM (FIPS 203) and ML-DSA (FIPS 204).</p>
+<p><strong>4. Do you support hybrid key exchange, and in which protocols?</strong>
+TLS hybrid groups such as X25519MLKEM768 are already in mainstream libraries. IPsec and OT-specific protocols are further behind. A specific answer per protocol is more useful than "on our roadmap."</p>
+<p><strong>5. How are your firmware and software updates signed, and what is the plan for that signing key?</strong>
+The signing root is the hardest thing to replace and the longest-lived. That is the subject of the February 2027 issue.</p>
+<p><strong>6. What will happen to products already in the field?</strong>
+Which current models will receive post-quantum updates, which will not, and when will the vendor say so? An end-of-support date for quantum-vulnerable firmware is the number an operator's capital plan actually needs.</p>
+<h2>What operators can do this month</h2>
+<ol>
+<li><strong>Send the six questions to your top ten OT vendors</strong> in writing, and keep the answers with your asset inventory. The first round of answers matters less than starting the record.</li>
+<li><strong>Add post-quantum language to new purchase specifications.</strong> For example: the supplier identifies all public-key cryptography in the product, states whether each use is upgradeable in the field, and commits to supporting NIST post-quantum standards by a stated date.</li>
+<li><strong>Ask about FIPS 140-3 module validation</strong> wherever a product's cryptography protects a Critical Cyber System, as defined in your TSA Cybersecurity Implementation Plan.</li>
+<li><strong>Read the proposed rule when it is published</strong> and submit comments. A proposed rule invites public input, and operators' experience with long-lived OT equipment is exactly the input a federal contracting rule is likely to lack.</li>
+</ol>
+<h2>What to watch for in the proposal</h2>
+<ul>
+<li>How "covered contractor" is defined, and whether it reaches subcontractors and commercial products.</li>
+<li>Whether the rule sets one compliance date or separates key establishment from signatures.</li>
+<li>Whether it requires a cryptographic inventory or bill of materials from suppliers.</li>
+<li>How it treats products already delivered.</li>
+<li>Whether it allows exceptions for equipment that cannot be upgraded.</li>
+</ul>
+<p>I will return to the rule once the proposal is public.</p>
+<hr />
+<p><em>Views are my own and do not represent any employer or client. This post uses only public sources, was written before the FAR proposal was published, and is not legal advice.</em></p>
+<p><strong>Sources</strong></p>
+<ul>
+<li>The White House, <a target="_blank" rel="noopener" href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">Securing the Nation Against Advanced Cryptographic Attacks (EO 14412)</a>, June 22, 2026, Section 6.</li>
+<li>Skadden, <a target="_blank" rel="noopener" href="https://www.skadden.com/insights/publications/2026/06/new-executive-orders-and-government-strategy">New Executive Orders and Government Strategy Advance US Quantum Innovation and Mandate Post-Quantum Cryptography Transition</a>, June 2026.</li>
+<li>Qtonic Quantum, <a target="_blank" rel="noopener" href="https://qtonicquantum.substack.com/p/washington-just-ordered-a-quantum">Washington Just Ordered a Quantum Rule for "Covered Contractors." Nobody Can Say Yet If That's You.</a>, July 9, 2026.</li>
+<li>NIST, FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), August 2024; FIPS 140-3, <em>Security Requirements for Cryptographic Modules</em>.</li>
+<li>Ikwuogu, F. O., "What EO 14412 means for a pipeline operator's certificate inventory," <em>Quantum-Safe Pipeline Notes</em>, issue 01, 2026. <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.23130001">https://doi.org/10.5281/zenodo.23130001</a></li>
+</ul></div>
+  <p class="license">DOI: <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24781039">https://doi.org/10.5281/zenodo.24781039</a> (archived on Zenodo)</p>
+  <p class="license">Text licensed <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite as: Friday Ogochukwu Ikwuogu, “Before the FAR post-quantum rule: what OT vendors should be ready to answer,” Quantum-Safe Pipeline Notes, issue 4, https://doi.org/10.5281/zenodo.24781039.</p>
+  <div class="subscribe"><span class="lead">Get each issue on the 3rd of the month</span><a href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml">RSS feed</a></div>
 </article>
 </div>
 <script>

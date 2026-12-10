@@ -38,6 +38,10 @@ jobs:
           python -m pip install cryptography markdown playwright pyyaml requests
           python -m playwright install --with-deps chromium
 
+      - name: Install icsprio for the Advisory Watch
+        continue-on-error: true
+        run: python -m pip install "icsprio @ git+https://github.com/foikwuogu/icsprio@8c665b20a3251c4d677fe6bf409e0b03247ddf2e"
+
       - name: Check the DRAFTS_KEY secret can unlock the scheduled posts
         env:
           DRAFTS_KEY: ${{ secrets.DRAFTS_KEY }}
@@ -47,6 +51,16 @@ jobs:
         env:
           DRAFTS_KEY: ${{ secrets.DRAFTS_KEY }}
         run: python code/release_due.py
+
+      - name: Add the Advisory Watch (top new CISA ICS advisories, ranked with icsprio) to today's issue
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python code/advisory_watch.py
+
+      - name: Record this month's Zenodo views and downloads
+        continue-on-error: true
+        run: python code/metrics.py
 
       - name: Add Zenodo DOIs minted since the last run
         continue-on-error: true
@@ -65,7 +79,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A posts scheduled docs pdf RELEASE_NOTES.md
+          git add -A posts scheduled docs pdf RELEASE_NOTES.md code/advisory_watch metrics
           if git diff --cached --quiet; then
             echo "No generated changes to commit."
           else

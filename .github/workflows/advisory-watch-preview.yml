@@ -1,0 +1,36 @@
+name: Advisory Watch preview
+
+# Run by hand from the Actions tab to see what the Advisory Watch section would say for any
+# window. It writes nothing to the repository; the section appears in the run's summary.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First day of the window (YYYY-MM-DD)"
+        required: true
+      end:
+        description: "Day after the last day of the window (YYYY-MM-DD), usually the next release date"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install icsprio
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml requests
+          python -m pip install "icsprio @ git+https://github.com/foikwuogu/icsprio@8c665b20a3251c4d677fe6bf409e0b03247ddf2e"
+      - name: Build the preview
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python code/advisory_watch.py --preview "${{ inputs.start }}" "${{ inputs.end }}" | tee preview.md
+          cat preview.md >> "$GITHUB_STEP_SUMMARY"
