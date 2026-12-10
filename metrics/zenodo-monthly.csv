@@ -1,0 +1,5 @@
+date,month,issue,title,doi,views,unique_views,downloads,unique_downloads
+2026-12-09,2026-12,1,What EO 14412 means for a pipeline operator's certificate inventory,10.5281/zenodo.23130001,32,27,19,19
+2026-12-09,2026-12,2,Harvest-now-decrypt-later for SCADA telemetry,10.5281/zenodo.23130292,27,25,18,16
+2026-12-09,2026-12,3,Finding the cryptography inside an OPC UA deployment,10.5281/zenodo.23915804,6,6,4,4
+2026-12-09,2026-12,4,Before the FAR post-quantum rule: what OT vendors should be ready to answer,10.5281/zenodo.24781039,6,6,4,4
