@@ -1,7 +1,8 @@
 """Advisory Watch: the top five new CISA ICS advisories for pipeline operators, ranked with icsprio.
 
 Run by .github/workflows/publish.yml on release day, right after a locked post is unlocked and
-before the site and PDF are built. For each issue released today (issue 05 onward), it:
+before the site and PDF are built. For each published issue that has no section yet (normally just
+today's; also issues 01-04, and any issue whose release-day run could not reach a data source), it:
 
   1. lists the CISA ICS advisories (CSAF 2.0, github.com/cisagov/CSAF) first released between
      the previous issue's release date and this issue's release date;
@@ -14,13 +15,13 @@ before the site and PDF are built. For each issue released today (issue 05 onwar
      section, plus the full ranked list to code/advisory_watch/issue-NN.csv.
 
 Usage:
-  python code/advisory_watch.py                      release-day mode (issues released today)
+  python code/advisory_watch.py                      add the section to published issues that lack it
   python code/advisory_watch.py --issue 5 --force    (re)build one issue's section
   python code/advisory_watch.py --preview 2026-12-03 2027-01-03
                                                      print a section for any window; writes nothing
 
 A network failure never blocks a release: the script prints a warning and exits 0, and the
-post is released without the section.
+post is released without the section. The next daily run tries again.
 """
 import argparse
 import csv
@@ -36,7 +37,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blogkit import ROOT, TODAY, all_posts  # noqa: E402
 
-FIRST_ISSUE = 5            # issues 01-04 were archived before Advisory Watch existed
+FIRST_ISSUE = 1
+# Issues 01-04 were released before Advisory Watch existed and got the section afterwards.
+# 01 and 02 share a publication date, so their windows follow their monthly slots instead.
+BACKFILL_WINDOWS = {1: ("2026-08-03", "2026-09-03"), 2: ("2026-09-03", "2026-10-03")}
 TOP_N = 5
 SECTOR = "Energy"
 HEADING = "## Advisory Watch"
@@ -53,6 +57,8 @@ def long_date(d):
 
 def window_for(issue, posts, schedule):
     """[previous issue's release date, this issue's release date)."""
+    if issue in BACKFILL_WINDOWS:
+        return tuple(dt.date.fromisoformat(d) for d in BACKFILL_WINDOWS[issue])
     dates = {m["issue"]: str(m["published"]) for _, m, _ in posts}
     dates.update({e["issue"]: e["release_date"] for e in schedule})
     end = dt.date.fromisoformat(dates[issue])
@@ -263,10 +269,10 @@ def main():
         if args.issue is not None:
             if m["issue"] == args.issue:
                 targets.append((p, m, body))
-        elif str(m["published"]) == TODAY and HEADING not in body:
+        elif str(m["published"]) <= TODAY and HEADING not in body:  # today's issue, or one still missing it
             targets.append((p, m, body))
     if not targets:
-        print("advisory watch: no issue released today needs a section")
+        print("advisory watch: every published issue has a section")
         return
     for p, m, body in targets:
         if HEADING in body and not args.force:
@@ -281,7 +287,13 @@ def main():
             continue
         finally:
             os.chdir(cwd)
-        insert(p, section(m["issue"], start, end, ranked, n, ver, acc))
+        sec = section(m["issue"], start, end, ranked, n, ver, acc)
+        if str(m["published"]) != TODAY:
+            note = (f"*Added {long_date(dt.date.fromisoformat(TODAY))}, after this issue was released. The issue's PDF and "
+                    "Zenodo archive hold the original text without this section. Scores use data from the access date "
+                    "given below, not from the release date.*")
+            sec = sec.replace(HEADING + "\n", f"{HEADING}\n\n{note}\n", 1)
+        insert(p, sec)
         write_csv(m["issue"], ranked)
         print(f"issue {m['issue']:02d}: Advisory Watch added ({n} Energy-sector advisories, top {min(n, TOP_N)} shown)")
 
