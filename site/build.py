@@ -64,7 +64,7 @@ def subscribe_html():
     links = []
     if SUB.get("linkedin_newsletter_url"):
         links.append(f'<a target="_blank" rel="noopener" href="{esc(SUB["linkedin_newsletter_url"])}">Subscribe on LinkedIn (by email)</a>')
-    links.append(f'<a href="{SITE}feed.xml">RSS feed</a>')
+    links.append(f'<a href="{SITE}subscribe.html">RSS feed</a>')
     return ('<div class="subscribe"><span class="lead">Get each issue on the 3rd of the month</span>'
             + "".join(links) + "</div>")
 
@@ -150,6 +150,7 @@ for p in sorted(posts, key=lambda p: p["issue"], reverse=True):
     <content:encoded><![CDATA[{p['html']}]]></content:encoded>
   </item>""")
 feed = f"""<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="feed.css"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>Quantum-Safe Pipeline Notes</title>
@@ -164,3 +165,58 @@ feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 """
 (ROOT / "docs" / "feed.xml").write_text(feed)
 print(f"wrote docs/feed.xml with {len(items)} items")
+(ROOT / "docs" / "feed.css").write_text((ROOT / "site" / "feed.css").read_text())
+
+# Subscribe page (docs/subscribe.html): what people get when they click "RSS feed" on the site.
+# It reuses the site's styles; feed.xml itself stays a standard feed for readers.
+head = (ROOT / "site" / "template.html").read_text().split("{{DRAFT}}")[0]
+head = head.replace("<title>Quantum-Safe Pipeline Notes</title>", "<title>Subscribe · Quantum-Safe Pipeline Notes</title>")
+newest = sorted(posts, key=lambda p: p["issue"], reverse=True)[:3]
+latest = "\n".join(f'    <li><a href="{SITE}#issue-{p["issue"]}">{esc(p["title"])}</a> (issue {p["issue"]:02d}, {esc(p["published"])})</li>' for p in newest)
+email = (f"""  <h2>By email, through LinkedIn</h2>
+  <p>LinkedIn emails each new issue to newsletter subscribers. You need a LinkedIn account.</p>
+  <p><a target="_blank" rel="noopener" href="{esc(SUB['linkedin_newsletter_url'])}">Subscribe on LinkedIn</a></p>
+""" if SUB.get("linkedin_newsletter_url") else "")
+(ROOT / "docs" / "subscribe.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Get each issue of Quantum-Safe Pipeline Notes by email or in a feed reader.">
+{head}<style>
+.feedrow{{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 .4rem}}
+.feedrow input{{flex:1 1 18rem;min-width:0;font:400 .85rem/1.4 var(--mono);padding:.65rem .7rem;border:1px solid var(--muted);border-radius:2px;background:var(--paper);color:var(--ink)}}
+.feedrow button{{font:600 1.05rem/1 var(--display);padding:.65rem 1rem;border:0;border-radius:2px;background:var(--marker);color:var(--marker-ink);cursor:pointer}}
+.feedrow button:focus-visible,.feedrow input:focus-visible{{outline:2px solid var(--link);outline-offset:2px}}
+#copied{{min-height:1.6em;margin:0;font-size:.9rem;color:var(--muted)}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="post">
+<p style="margin:2rem 0 0"><a class="back" href="{SITE}">← All issues</a></p>
+<h1 style="margin-top:1.75rem">Get each issue</h1>
+<p>One issue on the 3rd of each month on post-quantum cryptography and OT security for U.S. pipelines, with the top five new CISA ICS advisories for pipeline operators. Free.</p>
+<div class="prose">
+{email}  <h2>In a feed reader (RSS)</h2>
+  <p>Copy this address and paste it into a reader such as Feedly, Inoreader or Thunderbird. New issues then appear there on their own, with no account on this site.</p>
+  <div class="feedrow"><input id="feed" type="text" readonly aria-label="RSS feed address" value="{SITE}feed.xml"><button id="copy" type="button">Copy address</button></div>
+  <p id="copied" role="status"></p>
+  <p><a href="{SITE}feed.xml">Open the feed file</a></p>
+  <h2>Latest issues</h2>
+  <ul>
+{latest}
+  </ul>
+</div>
+</main></div>
+<script>
+document.getElementById('copy').addEventListener('click',function(){{
+  var f=document.getElementById('feed'),s=document.getElementById('copied');
+  function ok(){{s.textContent='Copied. Paste it into your feed reader.'}}
+  function manual(){{f.focus();f.select();s.textContent='Address selected. Press Ctrl+C or Cmd+C to copy it.'}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(f.value).then(ok,manual);else manual();
+}});
+</script>
+</body>
+</html>
+""")
+print("wrote docs/feed.css and docs/subscribe.html")
