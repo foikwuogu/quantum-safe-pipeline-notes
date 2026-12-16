@@ -59,6 +59,71 @@ Which current models will receive post-quantum updates, which will not, and when
 <li>Whether it allows exceptions for equipment that cannot be upgraded.</li>
 </ul>
 <p>I will return to the rule once the proposal is public.</p>
+<h2>Advisory Watch</h2>
+<p><em>Added December 15, 2026, after this issue was released. The issue's PDF and Zenodo archive hold the original text without this section. Scores use data from the access date given below, not from the release date.</em></p>
+<p>CISA released 11 new ICS advisories listing the Energy sector between November 3, 2026 and December 2, 2026. These are the top five, ranked with <a target="_blank" rel="noopener" href="https://github.com/foikwuogu/icsprio">icsprio</a>, an open tool that scores each CVE from 0 to 100 using CISA's Known Exploited Vulnerabilities catalog, FIRST's EPSS exploitation likelihood, and CISA's SSVC decision points. Each advisory is ranked by its highest-scoring CVE.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Advisory</th>
+<th>Vendor</th>
+<th>CVEs</th>
+<th>Known exploited</th>
+<th>Highest CVSS</th>
+<th>icsprio score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-316-01">ICSA-26-316-01</a>: Siemens Building Automation and Energy Products</td>
+<td>Siemens</td>
+<td>2</td>
+<td><strong>Yes</strong></td>
+<td>9.8</td>
+<td>90 (Critical)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-316-02">ICSA-26-316-02</a>: Siemens Desigo, Gridscale</td>
+<td>Siemens</td>
+<td>1</td>
+<td><strong>Yes</strong></td>
+<td>9.8</td>
+<td>90 (Critical)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-03">ICSA-26-321-03</a>: Siemens Industrial Automation Software Products</td>
+<td>Siemens</td>
+<td>1</td>
+<td><strong>Yes</strong></td>
+<td>9.8</td>
+<td>90 (Critical)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-323-03">ICSA-26-323-03</a>: libumqtt</td>
+<td>libumqtt</td>
+<td>1</td>
+<td>No</td>
+<td>8.6</td>
+<td>30 (Medium)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01">ICSA-26-335-01</a>: WAGO OS Linux</td>
+<td>WAGO</td>
+<td>2</td>
+<td>No</td>
+<td>8.8</td>
+<td>24 (Low)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check whether any of these products are in your Critical Cyber Systems, and read each advisory's mitigations before patching: OT updates need testing and an outage window. A high score means act first, not act without planning.</p>
+<p><em>Method: CISA ICS advisories (CSAF 2.0) first released in the window whose critical-infrastructure sectors include Energy; scored with icsprio 1.0.0 default weights (<a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.22732040">doi:10.5281/zenodo.22732040</a>); data accessed 2026-12-15. The full ranked list is in <a target="_blank" rel="noopener" href="https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/code/advisory_watch/issue-04.csv">issue-04.csv</a>.</em></p>
 <hr />
 <p><em>Views are my own and do not represent any employer or client. This post uses only public sources, was written before the FAR proposal was published, and is not legal advice.</em></p>
 <p><strong>Sources</strong></p>
@@ -68,6 +133,8 @@ Which current models will receive post-quantum updates, which will not, and when
 <li>Qtonic Quantum, <a target="_blank" rel="noopener" href="https://qtonicquantum.substack.com/p/washington-just-ordered-a-quantum">Washington Just Ordered a Quantum Rule for "Covered Contractors." Nobody Can Say Yet If That's You.</a>, July 9, 2026.</li>
 <li>NIST, FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), August 2024; FIPS 140-3, <em>Security Requirements for Cryptographic Modules</em>.</li>
 <li>Ikwuogu, F. O., "What EO 14412 means for a pipeline operator's certificate inventory," <em>Quantum-Safe Pipeline Notes</em>, issue 01, 2026. <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.23130001">https://doi.org/10.5281/zenodo.23130001</a></li>
+<li>Ikwuogu, F. O., <em>icsprio: ICS vulnerability prioritization</em> (software). <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.22732040">https://doi.org/10.5281/zenodo.22732040</a></li>
+<li>CISA, <a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories">ICS Advisories</a> (CSAF 2.0, <a target="_blank" rel="noopener" href="https://github.com/cisagov/CSAF">github.com/cisagov/CSAF</a>), and <a target="_blank" rel="noopener" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities catalog</a>.</li>
 </ul>]]></content:encoded>
   </item>
   <item>
@@ -200,6 +267,71 @@ Which current models will receive post-quantum updates, which will not, and when
 <li><strong>Ask every OPC UA vendor in writing</strong> which stack and cryptographic library they ship, whether they support the OPC UA 1.05 ECC policies, and what their plan is for post-quantum security policies.</li>
 </ol>
 <p>None of this waits for a post-quantum OPC UA standard. The work that makes a future migration fast is the same work that makes the current deployment cleaner: fewer policies, fewer exceptions, and a certificate authority instead of a collection of self-signed trust decisions.</p>
+<h2>Advisory Watch</h2>
+<p><em>Added December 15, 2026, after this issue was released. The issue's PDF and Zenodo archive hold the original text without this section. Scores use data from the access date given below, not from the release date.</em></p>
+<p>CISA released 34 new ICS advisories listing the Energy sector between October 3, 2026 and November 2, 2026. These are the top five, ranked with <a target="_blank" rel="noopener" href="https://github.com/foikwuogu/icsprio">icsprio</a>, an open tool that scores each CVE from 0 to 100 using CISA's Known Exploited Vulnerabilities catalog, FIRST's EPSS exploitation likelihood, and CISA's SSVC decision points. Each advisory is ranked by its highest-scoring CVE.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Advisory</th>
+<th>Vendor</th>
+<th>CVEs</th>
+<th>Known exploited</th>
+<th>Highest CVSS</th>
+<th>icsprio score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-279-04">ICSA-26-279-04</a>: Hitachi Energy SOI</td>
+<td>Hitachi Energy</td>
+<td>1</td>
+<td><strong>Yes</strong></td>
+<td>8.8</td>
+<td>90 (Critical)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-295-16">ICSA-26-295-16</a>: Siemens SIMATIC S7-1500 TM MFP</td>
+<td>Siemens</td>
+<td>378</td>
+<td><strong>Yes</strong></td>
+<td>7.8</td>
+<td>83 (Critical)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-295-03">ICSA-26-295-03</a>: Siemens Software Center</td>
+<td>Siemens</td>
+<td>1</td>
+<td><strong>Yes</strong></td>
+<td>6.7</td>
+<td>75 (Critical)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-295-11">ICSA-26-295-11</a>: Siemens SIMATIC S7-1500 CPU 1518(F)-4 PN/DP MFP</td>
+<td>Siemens</td>
+<td>552</td>
+<td><strong>Yes</strong></td>
+<td>9.8</td>
+<td>69 (High)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-279-06">ICSA-26-279-06</a>: Hitachi Energy RTU500</td>
+<td>Hitachi Energy</td>
+<td>6</td>
+<td>No</td>
+<td>9.8</td>
+<td>45 (Medium)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check whether any of these products are in your Critical Cyber Systems, and read each advisory's mitigations before patching: OT updates need testing and an outage window. A high score means act first, not act without planning.</p>
+<p><em>Method: CISA ICS advisories (CSAF 2.0) first released in the window whose critical-infrastructure sectors include Energy; scored with icsprio 1.0.0 default weights (<a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.22732040">doi:10.5281/zenodo.22732040</a>); data accessed 2026-12-15. The full ranked list is in <a target="_blank" rel="noopener" href="https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/code/advisory_watch/issue-03.csv">issue-03.csv</a>.</em></p>
 <hr />
 <p><em>Views are my own and do not represent any employer or client. This post uses only public sources and contains no non-public operator information.</em></p>
 <p><strong>Sources</strong></p>
@@ -208,6 +340,8 @@ Which current models will receive post-quantum updates, which will not, and when
 <li>PHP-OPCUA documentation, <a target="_blank" rel="noopener" href="https://www.php-opcua.com/documentation/opcua-cli/v4.4.x/connecting/security-policies">Security policies</a> (policy list and deprecation status).</li>
 <li>The White House, <a target="_blank" rel="noopener" href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">Securing the Nation Against Advanced Cryptographic Attacks (EO 14412)</a>, June 22, 2026.</li>
 <li>Ikwuogu, F. O., "What EO 14412 means for a pipeline operator's certificate inventory," <em>Quantum-Safe Pipeline Notes</em>, issue 01, 2026. <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.23130001">https://doi.org/10.5281/zenodo.23130001</a></li>
+<li>Ikwuogu, F. O., <em>icsprio: ICS vulnerability prioritization</em> (software). <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.22732040">https://doi.org/10.5281/zenodo.22732040</a></li>
+<li>CISA, <a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories">ICS Advisories</a> (CSAF 2.0, <a target="_blank" rel="noopener" href="https://github.com/cisagov/CSAF">github.com/cisagov/CSAF</a>), and <a target="_blank" rel="noopener" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities catalog</a>.</li>
 </ul>]]></content:encoded>
   </item>
   <item>
@@ -293,6 +427,71 @@ Which current models will receive post-quantum updates, which will not, and when
 <li><strong>Put the question to vendors and carriers.</strong> Which key-exchange algorithms do your VPN, cellular, and satellite products negotiate, and when will hybrid ML-KEM be supported?</li>
 </ol>
 <p>Telemetry is not the crown jewel of a pipeline. But the traffic around it, the maps, credentials, and accumulated operating history, is exactly what someone patient would want to keep. The time to decide which links matter is before the recording becomes readable.</p>
+<h2>Advisory Watch</h2>
+<p><em>Added December 15, 2026, after this issue was released. The issue's PDF and Zenodo archive hold the original text without this section. Scores use data from the access date given below, not from the release date.</em></p>
+<p>CISA released 27 new ICS advisories listing the Energy sector between September 3, 2026 and October 2, 2026. These are the top five, ranked with <a target="_blank" rel="noopener" href="https://github.com/foikwuogu/icsprio">icsprio</a>, an open tool that scores each CVE from 0 to 100 using CISA's Known Exploited Vulnerabilities catalog, FIRST's EPSS exploitation likelihood, and CISA's SSVC decision points. Each advisory is ranked by its highest-scoring CVE.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Advisory</th>
+<th>Vendor</th>
+<th>CVEs</th>
+<th>Known exploited</th>
+<th>Highest CVSS</th>
+<th>icsprio score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-274-01">ICSA-26-274-01</a>: Armatura LLC Armatura One</td>
+<td>Armatura LLC</td>
+<td>5</td>
+<td><strong>Yes</strong></td>
+<td>9.8</td>
+<td>100 (Critical)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-260-06">ICSA-26-260-06</a>: ABB Ability Edgenius</td>
+<td>ABB</td>
+<td>1</td>
+<td><strong>Yes</strong></td>
+<td>7.8</td>
+<td>90 (Critical)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-265-04">ICSA-26-265-04</a>: Siemens SIPLUS and SIMATIC Products</td>
+<td>Siemens</td>
+<td>1</td>
+<td><strong>Yes</strong></td>
+<td>7.8</td>
+<td>90 (Critical)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-03">ICSA-26-272-03</a>: VIVOTEK Camera Firmware</td>
+<td>VIVOTEK</td>
+<td>1</td>
+<td>No</td>
+<td>10.0</td>
+<td>52 (High)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-258-03">ICSA-26-258-03</a>: mySCADA myPRO Manager</td>
+<td>mySCADA Technologies</td>
+<td>2</td>
+<td>No</td>
+<td>9.8</td>
+<td>33 (Medium)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check whether any of these products are in your Critical Cyber Systems, and read each advisory's mitigations before patching: OT updates need testing and an outage window. A high score means act first, not act without planning.</p>
+<p><em>Method: CISA ICS advisories (CSAF 2.0) first released in the window whose critical-infrastructure sectors include Energy; scored with icsprio 1.0.0 default weights (<a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.22732040">doi:10.5281/zenodo.22732040</a>); data accessed 2026-12-15. The full ranked list is in <a target="_blank" rel="noopener" href="https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/code/advisory_watch/issue-02.csv">issue-02.csv</a>.</em></p>
 <hr />
 <p><em>Views are my own and do not represent any employer or client. This post uses only public sources and contains no non-public operator information. Byte counts and transmission times are computed in <a target="_blank" rel="noopener" href="https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/code/compute_stats.py"><code>code/compute_stats.py</code></a> from the published FIPS parameter sets and exclude protocol overhead.</em></p>
 <p><strong>Sources</strong></p>
@@ -304,6 +503,8 @@ Which current models will receive post-quantum updates, which will not, and when
 <li>IETF, RFC 8784, <em>Mixing Preshared Keys in IKEv2 for Post-quantum Security</em>, 2020; RFC 9370, <em>Multiple Key Exchanges in IKEv2</em>, 2023.</li>
 <li>NSA, <em>Commercial National Security Algorithm Suite 2.0</em> (CNSA 2.0).</li>
 <li>M. Mosca, "Cybersecurity in an era with quantum computers: will we be ready?", <em>IEEE Security &amp; Privacy</em>, 2018.</li>
+<li>Ikwuogu, F. O., <em>icsprio: ICS vulnerability prioritization</em> (software). <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.22732040">https://doi.org/10.5281/zenodo.22732040</a></li>
+<li>CISA, <a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories">ICS Advisories</a> (CSAF 2.0, <a target="_blank" rel="noopener" href="https://github.com/cisagov/CSAF">github.com/cisagov/CSAF</a>), and <a target="_blank" rel="noopener" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities catalog</a>.</li>
 </ul>]]></content:encoded>
   </item>
   <item>
@@ -399,6 +600,71 @@ Which current models will receive post-quantum updates, which will not, and when
 <li>Watch for the CISA/NIST CBOM guidance (due around March 19, 2027) and align your inventory fields to it when it lands.</li>
 </ol>
 <p>None of this requires a quantum computer to exist. It requires knowing what you have, which is what every cybersecurity program already claims to do.</p>
+<h2>Advisory Watch</h2>
+<p><em>Added December 15, 2026, after this issue was released. The issue's PDF and Zenodo archive hold the original text without this section. Scores use data from the access date given below, not from the release date.</em></p>
+<p>CISA released 14 new ICS advisories listing the Energy sector between August 3, 2026 and September 2, 2026. These are the top five, ranked with <a target="_blank" rel="noopener" href="https://github.com/foikwuogu/icsprio">icsprio</a>, an open tool that scores each CVE from 0 to 100 using CISA's Known Exploited Vulnerabilities catalog, FIRST's EPSS exploitation likelihood, and CISA's SSVC decision points. Each advisory is ranked by its highest-scoring CVE.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Advisory</th>
+<th>Vendor</th>
+<th>CVEs</th>
+<th>Known exploited</th>
+<th>Highest CVSS</th>
+<th>icsprio score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-218-01">ICSA-26-218-01</a>: ABB Ability Zenon</td>
+<td>ABB</td>
+<td>13</td>
+<td><strong>Yes</strong></td>
+<td>7.8</td>
+<td>95 (Critical)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-225-04">ICSA-26-225-04</a>: Hitachi Energy APM Edge Product</td>
+<td>Hitachi Energy</td>
+<td>2</td>
+<td>No</td>
+<td>7.8</td>
+<td>42 (Medium)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-237-03">ICSA-26-237-03</a>: Siemens SIMATIC IoT2050 Advanced</td>
+<td>Siemens</td>
+<td>1</td>
+<td>No</td>
+<td>10.0</td>
+<td>41 (Medium)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-225-02">ICSA-26-225-02</a>: Haiwell IoT Cloud HMI Gateway</td>
+<td>Haiwell</td>
+<td>1</td>
+<td>No</td>
+<td>10.0</td>
+<td>40 (Medium)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-237-06">ICSA-26-237-06</a>: Ebyte NE2-D11</td>
+<td>Ebyte</td>
+<td>11</td>
+<td>No</td>
+<td>9.8</td>
+<td>32 (Medium)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check whether any of these products are in your Critical Cyber Systems, and read each advisory's mitigations before patching: OT updates need testing and an outage window. A high score means act first, not act without planning.</p>
+<p><em>Method: CISA ICS advisories (CSAF 2.0) first released in the window whose critical-infrastructure sectors include Energy; scored with icsprio 1.0.0 default weights (<a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.22732040">doi:10.5281/zenodo.22732040</a>); data accessed 2026-12-15. The full ranked list is in <a target="_blank" rel="noopener" href="https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/code/advisory_watch/issue-01.csv">issue-01.csv</a>.</em></p>
 <hr />
 <p><em>Views are my own and do not represent any employer or client. This post uses only public sources and contains no non-public operator information. It is not legal advice.</em></p>
 <p><strong>Sources</strong></p>
@@ -409,6 +675,8 @@ Which current models will receive post-quantum updates, which will not, and when
 <li>Federal Register, <a target="_blank" rel="noopener" href="https://www.federalregister.gov/documents/2026/01/02/2025-24198/revision-of-agency-information-collection-activity-under-omb-review-pipeline-corporate-security">Pipeline Corporate Security Reviews and TSA Security Directive Pipeline-2021-02 Series, information collection notice</a>, January 2, 2026.</li>
 <li>Federal Register, <a target="_blank" rel="noopener" href="https://www.federalregister.gov/documents/2024/11/07/2024-24704/enhancing-surface-cyber-risk-management">Enhancing Surface Cyber Risk Management (proposed rule)</a>, November 7, 2024.</li>
 <li>NIST, FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), August 2024.</li>
+<li>Ikwuogu, F. O., <em>icsprio: ICS vulnerability prioritization</em> (software). <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.22732040">https://doi.org/10.5281/zenodo.22732040</a></li>
+<li>CISA, <a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/ics-advisories">ICS Advisories</a> (CSAF 2.0, <a target="_blank" rel="noopener" href="https://github.com/cisagov/CSAF">github.com/cisagov/CSAF</a>), and <a target="_blank" rel="noopener" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">Known Exploited Vulnerabilities catalog</a>.</li>
 </ul>]]></content:encoded>
   </item>
 </channel>

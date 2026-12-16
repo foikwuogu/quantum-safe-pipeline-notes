@@ -90,6 +90,25 @@ Which current models will receive post-quantum updates, which will not, and when
 
 I will return to the rule once the proposal is public.
 
+
+## Advisory Watch
+
+*Added December 15, 2026, after this issue was released. The issue's PDF and Zenodo archive hold the original text without this section. Scores use data from the access date given below, not from the release date.*
+
+CISA released 11 new ICS advisories listing the Energy sector between November 3, 2026 and December 2, 2026. These are the top five, ranked with [icsprio](https://github.com/foikwuogu/icsprio), an open tool that scores each CVE from 0 to 100 using CISA's Known Exploited Vulnerabilities catalog, FIRST's EPSS exploitation likelihood, and CISA's SSVC decision points. Each advisory is ranked by its highest-scoring CVE.
+
+| # | Advisory | Vendor | CVEs | Known exploited | Highest CVSS | icsprio score |
+|---|---|---|---|---|---|---|
+| 1 | [ICSA-26-316-01](https://www.cisa.gov/news-events/ics-advisories/icsa-26-316-01): Siemens Building Automation and Energy Products | Siemens | 2 | **Yes** | 9.8 | 90 (Critical) |
+| 2 | [ICSA-26-316-02](https://www.cisa.gov/news-events/ics-advisories/icsa-26-316-02): Siemens Desigo, Gridscale | Siemens | 1 | **Yes** | 9.8 | 90 (Critical) |
+| 3 | [ICSA-26-321-03](https://www.cisa.gov/news-events/ics-advisories/icsa-26-321-03): Siemens Industrial Automation Software Products | Siemens | 1 | **Yes** | 9.8 | 90 (Critical) |
+| 4 | [ICSA-26-323-03](https://www.cisa.gov/news-events/ics-advisories/icsa-26-323-03): libumqtt | libumqtt | 1 | No | 8.6 | 30 (Medium) |
+| 5 | [ICSA-26-335-01](https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01): WAGO OS Linux | WAGO | 2 | No | 8.8 | 24 (Low) |
+
+Check whether any of these products are in your Critical Cyber Systems, and read each advisory's mitigations before patching: OT updates need testing and an outage window. A high score means act first, not act without planning.
+
+*Method: CISA ICS advisories (CSAF 2.0) first released in the window whose critical-infrastructure sectors include Energy; scored with icsprio 1.0.0 default weights ([doi:10.5281/zenodo.22732040](https://doi.org/10.5281/zenodo.22732040)); data accessed 2026-12-15. The full ranked list is in [issue-04.csv](https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/code/advisory_watch/issue-04.csv).*
+
 ---
 
 *Views are my own and do not represent any employer or client. This post uses only public sources, was written before the FAR proposal was published, and is not legal advice.*
@@ -101,3 +120,5 @@ I will return to the rule once the proposal is public.
 - Qtonic Quantum, [Washington Just Ordered a Quantum Rule for "Covered Contractors." Nobody Can Say Yet If That's You.](https://qtonicquantum.substack.com/p/washington-just-ordered-a-quantum), July 9, 2026.
 - NIST, FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), August 2024; FIPS 140-3, *Security Requirements for Cryptographic Modules*.
 - Ikwuogu, F. O., "What EO 14412 means for a pipeline operator's certificate inventory," *Quantum-Safe Pipeline Notes*, issue 01, 2026. [https://doi.org/10.5281/zenodo.23130001](https://doi.org/10.5281/zenodo.23130001)
+- Ikwuogu, F. O., *icsprio: ICS vulnerability prioritization* (software). [https://doi.org/10.5281/zenodo.22732040](https://doi.org/10.5281/zenodo.22732040)
+- CISA, [ICS Advisories](https://www.cisa.gov/news-events/ics-advisories) (CSAF 2.0, [github.com/cisagov/CSAF](https://github.com/cisagov/CSAF)), and [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).

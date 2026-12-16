@@ -93,6 +93,25 @@ The last row deserves emphasis. You cannot replace a vendor's firmware-signing r
 
 None of this requires a quantum computer to exist. It requires knowing what you have, which is what every cybersecurity program already claims to do.
 
+
+## Advisory Watch
+
+*Added December 15, 2026, after this issue was released. The issue's PDF and Zenodo archive hold the original text without this section. Scores use data from the access date given below, not from the release date.*
+
+CISA released 14 new ICS advisories listing the Energy sector between August 3, 2026 and September 2, 2026. These are the top five, ranked with [icsprio](https://github.com/foikwuogu/icsprio), an open tool that scores each CVE from 0 to 100 using CISA's Known Exploited Vulnerabilities catalog, FIRST's EPSS exploitation likelihood, and CISA's SSVC decision points. Each advisory is ranked by its highest-scoring CVE.
+
+| # | Advisory | Vendor | CVEs | Known exploited | Highest CVSS | icsprio score |
+|---|---|---|---|---|---|---|
+| 1 | [ICSA-26-218-01](https://www.cisa.gov/news-events/ics-advisories/icsa-26-218-01): ABB Ability Zenon | ABB | 13 | **Yes** | 7.8 | 95 (Critical) |
+| 2 | [ICSA-26-225-04](https://www.cisa.gov/news-events/ics-advisories/icsa-26-225-04): Hitachi Energy APM Edge Product | Hitachi Energy | 2 | No | 7.8 | 42 (Medium) |
+| 3 | [ICSA-26-237-03](https://www.cisa.gov/news-events/ics-advisories/icsa-26-237-03): Siemens SIMATIC IoT2050 Advanced | Siemens | 1 | No | 10.0 | 41 (Medium) |
+| 4 | [ICSA-26-225-02](https://www.cisa.gov/news-events/ics-advisories/icsa-26-225-02): Haiwell IoT Cloud HMI Gateway | Haiwell | 1 | No | 10.0 | 40 (Medium) |
+| 5 | [ICSA-26-237-06](https://www.cisa.gov/news-events/ics-advisories/icsa-26-237-06): Ebyte NE2-D11 | Ebyte | 11 | No | 9.8 | 32 (Medium) |
+
+Check whether any of these products are in your Critical Cyber Systems, and read each advisory's mitigations before patching: OT updates need testing and an outage window. A high score means act first, not act without planning.
+
+*Method: CISA ICS advisories (CSAF 2.0) first released in the window whose critical-infrastructure sectors include Energy; scored with icsprio 1.0.0 default weights ([doi:10.5281/zenodo.22732040](https://doi.org/10.5281/zenodo.22732040)); data accessed 2026-12-15. The full ranked list is in [issue-01.csv](https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/code/advisory_watch/issue-01.csv).*
+
 ---
 
 *Views are my own and do not represent any employer or client. This post uses only public sources and contains no non-public operator information. It is not legal advice.*
@@ -105,3 +124,5 @@ None of this requires a quantum computer to exist. It requires knowing what you 
 - Federal Register, [Pipeline Corporate Security Reviews and TSA Security Directive Pipeline-2021-02 Series, information collection notice](https://www.federalregister.gov/documents/2026/01/02/2025-24198/revision-of-agency-information-collection-activity-under-omb-review-pipeline-corporate-security), January 2, 2026.
 - Federal Register, [Enhancing Surface Cyber Risk Management (proposed rule)](https://www.federalregister.gov/documents/2024/11/07/2024-24704/enhancing-surface-cyber-risk-management), November 7, 2024.
 - NIST, FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), August 2024.
+- Ikwuogu, F. O., *icsprio: ICS vulnerability prioritization* (software). [https://doi.org/10.5281/zenodo.22732040](https://doi.org/10.5281/zenodo.22732040)
+- CISA, [ICS Advisories](https://www.cisa.gov/news-events/ics-advisories) (CSAF 2.0, [github.com/cisagov/CSAF](https://github.com/cisagov/CSAF)), and [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).

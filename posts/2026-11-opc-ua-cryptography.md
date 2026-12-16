@@ -117,6 +117,25 @@ Add these fields to the inventory from issue 01, one row per OPC UA application:
 
 None of this waits for a post-quantum OPC UA standard. The work that makes a future migration fast is the same work that makes the current deployment cleaner: fewer policies, fewer exceptions, and a certificate authority instead of a collection of self-signed trust decisions.
 
+
+## Advisory Watch
+
+*Added December 15, 2026, after this issue was released. The issue's PDF and Zenodo archive hold the original text without this section. Scores use data from the access date given below, not from the release date.*
+
+CISA released 34 new ICS advisories listing the Energy sector between October 3, 2026 and November 2, 2026. These are the top five, ranked with [icsprio](https://github.com/foikwuogu/icsprio), an open tool that scores each CVE from 0 to 100 using CISA's Known Exploited Vulnerabilities catalog, FIRST's EPSS exploitation likelihood, and CISA's SSVC decision points. Each advisory is ranked by its highest-scoring CVE.
+
+| # | Advisory | Vendor | CVEs | Known exploited | Highest CVSS | icsprio score |
+|---|---|---|---|---|---|---|
+| 1 | [ICSA-26-279-04](https://www.cisa.gov/news-events/ics-advisories/icsa-26-279-04): Hitachi Energy SOI | Hitachi Energy | 1 | **Yes** | 8.8 | 90 (Critical) |
+| 2 | [ICSA-26-295-16](https://www.cisa.gov/news-events/ics-advisories/icsa-26-295-16): Siemens SIMATIC S7-1500 TM MFP | Siemens | 378 | **Yes** | 7.8 | 83 (Critical) |
+| 3 | [ICSA-26-295-03](https://www.cisa.gov/news-events/ics-advisories/icsa-26-295-03): Siemens Software Center | Siemens | 1 | **Yes** | 6.7 | 75 (Critical) |
+| 4 | [ICSA-26-295-11](https://www.cisa.gov/news-events/ics-advisories/icsa-26-295-11): Siemens SIMATIC S7-1500 CPU 1518(F)-4 PN/DP MFP | Siemens | 552 | **Yes** | 9.8 | 69 (High) |
+| 5 | [ICSA-26-279-06](https://www.cisa.gov/news-events/ics-advisories/icsa-26-279-06): Hitachi Energy RTU500 | Hitachi Energy | 6 | No | 9.8 | 45 (Medium) |
+
+Check whether any of these products are in your Critical Cyber Systems, and read each advisory's mitigations before patching: OT updates need testing and an outage window. A high score means act first, not act without planning.
+
+*Method: CISA ICS advisories (CSAF 2.0) first released in the window whose critical-infrastructure sectors include Energy; scored with icsprio 1.0.0 default weights ([doi:10.5281/zenodo.22732040](https://doi.org/10.5281/zenodo.22732040)); data accessed 2026-12-15. The full ranked list is in [issue-03.csv](https://github.com/foikwuogu/quantum-safe-pipeline-notes/blob/main/code/advisory_watch/issue-03.csv).*
+
 ---
 
 *Views are my own and do not represent any employer or client. This post uses only public sources and contains no non-public operator information.*
@@ -127,3 +146,5 @@ None of this waits for a post-quantum OPC UA standard. The work that makes a fut
 - PHP-OPCUA documentation, [Security policies](https://www.php-opcua.com/documentation/opcua-cli/v4.4.x/connecting/security-policies) (policy list and deprecation status).
 - The White House, [Securing the Nation Against Advanced Cryptographic Attacks (EO 14412)](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/), June 22, 2026.
 - Ikwuogu, F. O., "What EO 14412 means for a pipeline operator's certificate inventory," *Quantum-Safe Pipeline Notes*, issue 01, 2026. [https://doi.org/10.5281/zenodo.23130001](https://doi.org/10.5281/zenodo.23130001)
+- Ikwuogu, F. O., *icsprio: ICS vulnerability prioritization* (software). [https://doi.org/10.5281/zenodo.22732040](https://doi.org/10.5281/zenodo.22732040)
+- CISA, [ICS Advisories](https://www.cisa.gov/news-events/ics-advisories) (CSAF 2.0, [github.com/cisagov/CSAF](https://github.com/cisagov/CSAF)), and [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
