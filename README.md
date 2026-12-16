@@ -11,7 +11,7 @@ One issue per month, released on the 3rd, beginning with the September 2026 slot
 | 01 | September 2026 | What EO 14412 means for a pipeline operator's certificate inventory | `posts/2026-09-eo-14412-certificate-inventory.md` · [doi:10.5281/zenodo.23130001](https://doi.org/10.5281/zenodo.23130001) |
 | 02 | October 2026 | Harvest-now-decrypt-later for SCADA telemetry | `posts/2026-10-hndl-scada-telemetry.md` · [doi:10.5281/zenodo.23130292](https://doi.org/10.5281/zenodo.23130292) |
 | 03 | November 2026 | Finding the cryptography inside an OPC UA deployment | `posts/2026-11-opc-ua-cryptography.md` · [doi:10.5281/zenodo.23915804](https://doi.org/10.5281/zenodo.23915804) |
-| 04 | December 2026 | Before the FAR post-quantum rule: what OT vendors should be ready to answer | locked until 2026-12-03 |
+| 04 | December 2026 | Before the FAR post-quantum rule: what OT vendors should be ready to answer | `posts/2026-12-far-pqc-rule-ot-vendors.md` · [doi:10.5281/zenodo.24781039](https://doi.org/10.5281/zenodo.24781039) |
 | 05 | January 2027 | Hybrid key exchange over narrowband SCADA radio: modeling the cost | locked until 2027-01-03 |
 | 06 | February 2027 | Firmware-signing roots and the 2040 problem | locked until 2027-02-03 |
 | 07 | March 2027 | What a cryptographic bill of materials should tell a pipeline operator | locked until 2027-03-03 |
@@ -86,13 +86,14 @@ because their DOIs were created by hand, so they never get a release and are not
 
 ## Advisory Watch
 
-From issue 05 (January 2027), every issue ends with an Advisory Watch. On release day the workflow
+Every issue ends with an Advisory Watch. Issues 01-04 got theirs on December 15, 2026, after release, so
+their PDFs and Zenodo archives do not contain it. From issue 05 (January 2027), on release day the workflow
 lists the CISA ICS advisories released since the previous issue (by CISA's release date in the advisory
 ID), keeps those whose critical-infrastructure sectors include Energy, scores every CVE in them with
 [icsprio](https://github.com/foikwuogu/icsprio) ([doi:10.5281/zenodo.22732040](https://doi.org/10.5281/zenodo.22732040)),
 and inserts the top five into the post before the site, PDF, and GitHub Release are built. The full ranked
 list is committed as `code/advisory_watch/issue-NN.csv`. If a data source is down, the issue is released
-without the section rather than delayed. To see the section for any window, run the "Advisory Watch preview"
+without the section rather than delayed, and the next daily run tries again. To see the section for any window, run the "Advisory Watch preview"
 workflow from the Actions tab.
 
 ## Subscribing and metrics
