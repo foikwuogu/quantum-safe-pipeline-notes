@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Get each issue of Quantum-Safe Pipeline Notes by email or in a feed reader.">
+<title>Subscribe · Quantum-Safe Pipeline Notes</title>
+<link rel="alternate" type="application/rss+xml" title="Quantum-Safe Pipeline Notes" href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the issue list is drawn as a pipeline with milepost markers, one per monthly issue. */
+:root{
+  --paper:#F2F4F3; --ink:#16222A; --muted:#55636D; --rule:#C8D0D3;
+  --link:#1D5C87; --marker:#F2C230; --marker-ink:#16222A; --verify:#FBE7A6;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10171C; --ink:#E2E7E9; --muted:#97A5AE; --rule:#2B3841;
+  --link:#86BDE3; --marker:#E8B923; --marker-ink:#10171C; --verify:#5A4A12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10171C; --ink:#E2E7E9; --muted:#97A5AE; --rule:#2B3841;
+  --link:#86BDE3; --marker:#E8B923; --marker-ink:#10171C; --verify:#5A4A12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+.wrap{max-width:44rem;margin:0 auto;padding-inline:20px;padding-block:0 4rem}
+a{color:var(--link);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.draft{background:var(--marker);color:var(--marker-ink);font:500 .75rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:.6rem 1rem}
+.mono{font-family:var(--mono);font-size:.82em}
+header.site{padding-block:3rem 2rem;border-bottom:1px solid var(--rule)}
+.kicker{font:500 .78rem/1.3 var(--mono);color:var(--muted);letter-spacing:.04em;margin:0 0 .75rem}
+h1.name{font:700 clamp(2.4rem,7vw,3.6rem)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;text-wrap:balance}
+.tagline{margin:1rem 0 0;color:var(--muted);max-width:36rem}
+section.issues{padding-block:2rem}
+h2.label{font:600 .8rem/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 1.25rem}
+.line{position:relative;display:grid;gap:.25rem}
+.line::before{content:"";position:absolute;left:1.6rem;top:.5rem;bottom:.5rem;width:3px;background:var(--rule)}
+.entry{position:relative;display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:1rem;align-items:start;padding:.85rem 0;text-decoration:none;color:inherit}
+.mp{position:relative;z-index:1;justify-self:center;background:var(--marker);color:var(--marker-ink);font:700 .78rem/1 var(--display);letter-spacing:.04em;padding:.45rem .35rem;min-width:2.9rem;text-align:center;border-radius:2px}
+.entry-body{display:grid;gap:.2rem;min-width:0}
+.slot{font:500 .75rem/1.2 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.entry-title{font:600 1.45rem/1.15 var(--display);text-wrap:balance}
+a.entry:hover .entry-title{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.entry-meta{font-size:.85rem;color:var(--muted)}
+.entry.planned .mp{background:var(--paper);color:var(--muted);outline:1.5px dashed var(--rule)}
+.entry.planned .entry-title{color:var(--muted);font-weight:500}
+footer.about{border-top:1px solid var(--rule);padding-block:2rem 0;font-size:.92rem;color:var(--muted);display:grid;gap:.4rem}
+footer.about strong{color:var(--ink);font:600 1.1rem/1.2 var(--display);letter-spacing:.02em}
+article.post{padding-block:2rem 0}
+.back{font:500 .8rem/1 var(--mono);text-decoration:none}
+.tag{font:500 .78rem/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:1.75rem 0 .5rem}
+.post h1{font:700 clamp(2rem,6vw,2.9rem)/1.02 var(--display);margin:0;text-wrap:balance}
+.byline{color:var(--muted);font-size:.9rem;margin:.9rem 0 2rem;padding-bottom:1.25rem;border-bottom:1px solid var(--rule)}
+.prose h2{font:600 1.6rem/1.15 var(--display);margin:2.4rem 0 .6rem;text-wrap:balance}
+.prose p,.prose li{max-width:65ch}
+.prose ul,.prose ol{padding-left:1.3rem}
+.prose li{margin:.35rem 0}
+.prose hr{border:0;border-top:1px solid var(--rule);margin:2.5rem 0 1.5rem}
+.prose code{font-family:var(--mono);font-size:.85em}
+.prose em{font-style:italic}
+.tablewrap{overflow-x:auto;margin:1.25rem 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.4;min-width:34rem}
+th{font:600 .72rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;text-align:left;color:var(--muted);padding:.6rem .6rem .5rem}
+td{padding:.55rem .6rem;border-top:1px solid var(--rule);vertical-align:top}
+mark.verify{background:var(--verify);color:var(--ink);font:500 .78em/1.4 var(--mono);padding:0 .2em;border-radius:2px}
+.license{font-size:.85rem;color:var(--muted);margin-top:2.5rem}
+.subscribe{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.1rem;margin:1.5rem 0 0;padding:.9rem 1rem;border-left:4px solid var(--marker);background:color-mix(in srgb,var(--rule) 30%,transparent)}
+.subscribe .lead{font:600 .78rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);flex-basis:100%}
+.subscribe a{font:600 1.05rem/1.3 var(--display);letter-spacing:.02em}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}}
+@media (max-width:480px){.wrap{padding-inline:16px}.entry-title{font-size:1.25rem}}
+</style>
+<style>
+.feedrow{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 .4rem}
+.feedrow input{flex:1 1 18rem;min-width:0;font:400 .85rem/1.4 var(--mono);padding:.65rem .7rem;border:1px solid var(--muted);border-radius:2px;background:var(--paper);color:var(--ink)}
+.feedrow button{font:600 1.05rem/1 var(--display);padding:.65rem 1rem;border:0;border-radius:2px;background:var(--marker);color:var(--marker-ink);cursor:pointer}
+.feedrow button:focus-visible,.feedrow input:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+#copied{min-height:1.6em;margin:0;font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="post">
+<p style="margin:2rem 0 0"><a class="back" href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/">← All issues</a></p>
+<h1 style="margin-top:1.75rem">Get each issue</h1>
+<p>One issue on the 3rd of each month on post-quantum cryptography and OT security for U.S. pipelines, with the top five new CISA ICS advisories for pipeline operators. Free.</p>
+<div class="prose">
+  <h2>By email, through LinkedIn</h2>
+  <p>LinkedIn emails each new issue to newsletter subscribers. You need a LinkedIn account.</p>
+  <p><a target="_blank" rel="noopener" href="https://www.linkedin.com/newsletters/quantum-safe-pipeline-notes-7538055212469473280/">Subscribe on LinkedIn</a></p>
+  <h2>In a feed reader (RSS)</h2>
+  <p>Copy this address and paste it into a reader such as Feedly, Inoreader or Thunderbird. New issues then appear there on their own, with no account on this site.</p>
+  <div class="feedrow"><input id="feed" type="text" readonly aria-label="RSS feed address" value="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml"><button id="copy" type="button">Copy address</button></div>
+  <p id="copied" role="status"></p>
+  <p><a href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/feed.xml">Open the feed file</a></p>
+  <h2>Latest issues</h2>
+  <ul>
+    <li><a href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/#issue-4">Before the FAR post-quantum rule: what OT vendors should be ready to answer</a> (issue 04, 2026-12-03)</li>
+    <li><a href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/#issue-3">Finding the cryptography inside an OPC UA deployment</a> (issue 03, 2026-11-03)</li>
+    <li><a href="https://foikwuogu.github.io/quantum-safe-pipeline-notes/#issue-2">Harvest-now-decrypt-later for SCADA telemetry</a> (issue 02, 2026-10-03)</li>
+  </ul>
+</div>
+</main></div>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+  var f=document.getElementById('feed'),s=document.getElementById('copied');
+  function ok(){s.textContent='Copied. Paste it into your feed reader.'}
+  function manual(){f.focus();f.select();s.textContent='Address selected. Press Ctrl+C or Cmd+C to copy it.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(f.value).then(ok,manual);else manual();
+});
+</script>
+</body>
+</html>

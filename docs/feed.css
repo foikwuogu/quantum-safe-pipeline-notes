@@ -1,0 +1,21 @@
+/* Makes feed.xml readable when a person opens it in a browser. Feed readers ignore this file.
+   CSS only: browsers have removed XSLT, and a CSS-styled XML file cannot contain clickable links,
+   so the notice gives the address of the subscribe page, which can. */
+rss{display:block;background:#F2F4F3;color:#16222A;font:400 17px/1.6 Georgia,"Times New Roman",serif;min-height:100vh;padding:40px 20px 64px;box-sizing:border-box}
+channel{display:block;max-width:44rem;margin:0 auto}
+channel>title{display:block;font:700 40px/1.05 "Arial Narrow",Arial,sans-serif;text-transform:uppercase}
+channel>description{display:block;margin:12px 0 0;color:#55636D}
+channel>description::after{content:"This is an RSS feed. To get new issues automatically, copy this page's address from the address bar and paste it into a feed reader such as Feedly, Inoreader or Thunderbird.\A To read the issues or subscribe by email instead, go to foikwuogu.github.io/quantum-safe-pipeline-notes/subscribe.html";white-space:pre-line;display:block;margin:24px 0 32px;padding:14px 16px;border-left:4px solid #F2C230;background:#E4E8E9;color:#16222A;overflow-wrap:anywhere}
+channel>link,language,lastBuildDate,guid,author,encoded{display:none}
+item{display:block;padding:20px 0;border-top:1px solid #C8D0D3}
+item>title{display:block;font:600 24px/1.2 "Arial Narrow",Arial,sans-serif}
+item>pubDate{display:block;margin:4px 0 8px;font:13px/1.4 Consolas,Menlo,monospace;color:#55636D}
+item>description{display:block}
+item>link{display:block;margin-top:8px;font:13px/1.4 Consolas,Menlo,monospace;color:#1D5C87;overflow-wrap:anywhere}
+@media (prefers-color-scheme:dark){
+rss{background:#10171C;color:#E2E7E9}
+channel>description,item>pubDate{color:#97A5AE}
+channel>description::after{background:#1B252C;color:#E2E7E9;border-left-color:#E8B923}
+item{border-top-color:#2B3841}
+item>link{color:#86BDE3}
+}
